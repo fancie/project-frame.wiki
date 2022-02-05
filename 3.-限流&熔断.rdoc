@@ -1,0 +1,94 @@
+项目采用的限流熔断框架是Sentinel，想象一个场景，比如生产环境突然有一个资源的受到攻击，流量特别大，我们需要对这个资源限流，具体怎么操作呢？
+
+我们通常的想法是，在某个地方配置一下规则，然后规则自动在网关层生效，本项目就是这样做的，规则存储在Nacos中，nacos自动推送规则到网关项目，具体流程如下：
+
+* 1.添加依赖
+
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
+            <version>${spring.boot.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-alibaba-sentinel-gateway</artifactId>
+            <version>${spring.boot.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.csp</groupId>
+            <artifactId>sentinel-datasource-nacos</artifactId>
+            <version>1.8.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.nacos</groupId>
+            <artifactId>nacos-client</artifactId>
+            <version>1.4.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+            <version>${spring.boot.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway</artifactId>
+            <version>${spring.boot.version}</version>
+        </dependency>
+
+* 2.配置参数
+
+        spring:
+          cloud:
+            sentinel:
+              transport:
+                port: 8719
+                dashboard: localhost:8008
+              eager: true
+              datasource:
+                flow:
+                  nacos:
+                    server-addr: localhost:8848
+                    dataId: gateway-flow-rules
+                    groupId: mytest
+                    namespace:
+                    data-type: json
+                    rule-type: flow
+                degrade:
+                  nacos:
+                    server-addr: localhost:8848
+                    dataId: gateway-degrade-rules
+                    groupId: mytest
+                    namespace:
+                    data-type: json
+                    rule-type: degrade
+
+* 3.在Nacos中配置规则
+
+        1.1.4 gateway-degrade-rules（sentinal熔断规则，Group：mytest，格式：json）
+        [
+        {
+            "resource": "/web/r",
+            "limitApp": "default",
+            "grade": 0,
+            "count": 10,
+            "timeWindow": 5,
+            "clusterMode": false
+        }
+        ]
+
+        1.1.5 gateway-flow-rules（sentinal限流规则，Group：mytest，格式：json）
+        [
+        {
+            "resource": "/web/r",
+            "limitApp": "default",
+            "grade": 1,
+            "count": 1,
+            "strategy": 0,
+            "controlBehavior": 0,
+            "clusterMode": false
+        }
+        ]
+
+这时候再模拟发送请求：http://localhost:8899/web/r/，1秒钟已经执行一个情况了，其它的都被丢弃。
+
+打开Sentinal-dashboard的操作界面，刚配置的2条规则在dashboard里面也有了。
