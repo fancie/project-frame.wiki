@@ -8,14 +8,14 @@ Spring-boot-admin项目搭建之后，可以监控注册在nacos的所有服务�
   `<artifactId>spring-boot-starter-security</artifactId>`
 `</dependency>`
 
-第一种：直接在bootstrap.yml配置
+**第一种：直接在bootstrap.yml配置**
 spring:
   security:  已经不起作用，DataSecurityConfig重写了登录逻辑
     user:
       name: "admin"
       password: "admin"
 
-第二种：在DataSecurityConfig添加账号和过滤条件
+**第二种：在DataSecurityConfig添加账号和过滤条件**
 添加账号：
         auth.inMemoryAuthentication().withUser("admin").password("admin").roles("ADMIN");
 添加过滤条件：
