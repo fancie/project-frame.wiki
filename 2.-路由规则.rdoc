@@ -1,0 +1,37 @@
+项目中采用了两个方式配置路由规则，两种方式的效果是一样的。
+
+* 1.配置文件配置（配置文件可以从nacos配置中心读取）
+  spring:
+    cloud:
+      gateway:
+        discovery:
+          locator:
+            enabled: true                       #是否开启基于服务发现得路由规则
+            lower-case-service-id: false
+        routes:
+          - id: web
+            uri: lb://Testweb
+            predicates:
+              - Path=/web/**
+            filters:
+              - StripPrefix=1
+          - id: server1
+            uri: lb://server1
+            predicates:
+              - Path=/server1/**
+            filters:
+              - StripPrefix=1
+
+
+* 2.编码实现
+
+    @Bean
+    public RouteLocator routeLocator(RouteLocatorBuilder builder) {
+        log.info("GatewayRoutesConfiguration filter........");
+        return builder.routes()
+                .route("server2", r ->r.path("/server2/**")
+                        .filters(f -> f.stripPrefix(1)
+                        .filters(new RequestGatewayFilter()))
+                        .uri("lb://server2")
+                ).build();
+    }
