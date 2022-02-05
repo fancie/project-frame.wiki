@@ -89,6 +89,6 @@
         }
         ]
 
-这时候再模拟发送请求：http://localhost:8899/web/r/，1秒钟已经执行一个情况了，其它的都被丢弃。
+这时候再模拟发送请求：http://localhost:8899/web/r/， 结果：1秒钟已经执行1个请求，其它的都被丢弃。
 
 打开Sentinal-dashboard的操作界面，刚配置的2条规则在dashboard里面也有了。
