@@ -2,7 +2,7 @@
 
 * 1.配置文件配置（配置文件可以从nacos配置中心读取）
 
-   spring:
+  spring:
     cloud:
       gateway:
         discovery:
