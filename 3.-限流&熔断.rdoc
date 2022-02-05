@@ -64,7 +64,7 @@
 
 * 3.在Nacos中配置规则
 
-        1.1.4 gateway-degrade-rules（sentinal熔断规则，Group：mytest，格式：json）
+        gateway-degrade-rules（sentinal熔断规则，Group：mytest，格式：json）
         [
         {
             "resource": "/web/r",
@@ -76,7 +76,7 @@
         }
         ]
 
-        1.1.5 gateway-flow-rules（sentinal限流规则，Group：mytest，格式：json）
+        gateway-flow-rules（sentinal限流规则，Group：mytest，格式：json）
         [
         {
             "resource": "/web/r",
