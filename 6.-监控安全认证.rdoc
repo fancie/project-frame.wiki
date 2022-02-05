@@ -3,23 +3,29 @@ Spring-boot-admin项目搭建之后，可以监控注册在nacos的所有服务�
 不过我们的防着隔壁老王进来，这就需要添加安全验证，项目中添加了两种类型的安全验证
 
 首先需要引入依赖
-`<dependency>`
-  `<groupId>org.springframework.boot</groupId>`
-  `<artifactId>spring-boot-starter-security</artifactId>`
-`</dependency>`
 
-**第一种：直接在bootstrap.yml配置**
-spring:
-  security:  已经不起作用，DataSecurityConfig重写了登录逻辑
-    user:
-      name: "admin"
-      password: "admin"
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+  </dependency>
 
-**第二种：在DataSecurityConfig添加账号和过滤条件**
+第一种：直接在bootstrap.yml配置
+
+  spring:
+    security:  已经不起作用，DataSecurityConfig重写了登录逻辑
+      user:
+        name: "admin"
+        password: "admin"
+
+第二种：在DataSecurityConfig添加账号和过滤条件
+
 添加账号：
+
         auth.inMemoryAuthentication().withUser("admin").password("admin").roles("ADMIN");
+
 添加过滤条件：
-http.formLogin() //表单登录
+
+                http.formLogin() //表单登录
                 .loginPage("/login") //登录页面
                 .defaultSuccessUrl("/").permitAll() //登录成功之后的地址
                 .and()
