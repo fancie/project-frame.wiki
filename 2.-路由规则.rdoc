@@ -2,26 +2,26 @@
 
 * 1.配置文件配置（配置文件可以从nacos配置中心读取）
 
-  spring:
-    cloud:
-      gateway:
-        discovery:
-          locator:
-            enabled: true                       #是否开启基于服务发现得路由规则
-            lower-case-service-id: false
-        routes:
-          - id: web
-            uri: lb://Testweb
-            predicates:
-              - Path=/web/**
-            filters:
-              - StripPrefix=1
-          - id: server1
-            uri: lb://server1
-            predicates:
-              - Path=/server1/**
-            filters:
-              - StripPrefix=1
+      spring:
+        cloud:
+          gateway:
+            discovery:
+              locator:
+                enabled: true                       #是否开启基于服务发现得路由规则
+                lower-case-service-id: false
+            routes:
+              - id: web
+                uri: lb://Testweb
+                predicates:
+                  - Path=/web/**
+                filters:
+                  - StripPrefix=1
+              - id: server1
+                uri: lb://server1
+                predicates:
+                  - Path=/server1/**
+                filters:
+                  - StripPrefix=1
 
 
 * 2.编码实现
