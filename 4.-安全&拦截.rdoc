@@ -42,6 +42,32 @@
 
 这个方式有一个弊端，authToken是永久有效的，下一步需要用auth2的方式申请token
 
+1.3 控制feign接口的访问路径
+
+例如：web可以访问server1和server2，server1不能访问server2，但是server2不能访问server1（这个可以在网关层调整）
+
+第一步：RequestTemplate增加相应的header
+
+    @Override
+    public void apply(RequestTemplate template) {
+        // 携带token到Feign的服务端
+        template.getRequestVariables();
+        template.header("Authorization", "chainTokenValue");
+        //在网关层用来控制资源访问路径，比如：web可以访问server1和server2，但是server2不能访问server1（这个可以在网关层调整）
+        template.header("ApplicationName", applicationName);
+    }
+
+第二步：网关层过滤
+
+            var applicationNameHeader = request.getHeaders().get("ApplicationName");
+            String applicationName = applicationNameHeader != null && applicationNameHeader.size() > 0 ? applicationNameHeader.get(0) : "";
+            boolean appHasRight = Contants.havaRight(applicationName, path);
+            if(appHasRight){
+                //放行
+                return chain.filter(exchange);
+            }
+
+
 * 2.公网资源
 
 公网资源需要阻止某些非法用户、爬虫等对服务器资源的占用或者执行非法资源
